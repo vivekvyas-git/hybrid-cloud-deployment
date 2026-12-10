@@ -6,7 +6,7 @@ set -e
 HYPERVISOR=${1:-"VirtualBox (Type-2)"}
 
 echo "=== [1/4] Building Docker Image for CloudVault ==="
-sudo docker build -t cloudvault:latest ./app
+sudo docker build -t cloudvault:latest .
 
 echo "=== [2/4] Loading Docker Image into Kubernetes (k3s) ==="
 sudo docker save cloudvault:latest | sudo k3s ctr images import -
